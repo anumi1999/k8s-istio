@@ -1,0 +1,44 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: istio-eastwestgateway
+  namespace: istio-system
+  labels:
+    istio: eastwestgateway
+spec:
+  type: NodePort
+  ports:
+  - name: tls
+    port: 15443
+    nodePort: 31543    # use hostPort mapping for local access
+  selector:
+    istio: eastwestgateway
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: istio-eastwestgateway
+  namespace: istio-system
+  labels:
+    istio: eastwestgateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      istio: eastwestgateway
+  template:
+    metadata:
+      labels:
+        istio: eastwestgateway
+    spec:
+      serviceAccountName: istio-ingressgateway-service-account
+      containers:
+      - name: istio-proxy
+        image: docker.io/istio/proxyv2:1.22.3
+        ports:
+        - containerPort: 15443
+        env:
+        - name: ISTIO_META_CLUSTER_ID
+          value: kind-cluster-b
+        - name: ISTIO_META_ROUTER_MODE
+          value: sni-dnat

@@ -1,0 +1,51 @@
+apiVersion: security.istio.io/v1beta1
+kind: PeerAuthentication
+metadata:
+  name: default
+  namespace: istio-system
+spec:
+  mtls:
+    mode: STRICT
+---
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-app-a
+  namespace: default
+spec: {}
+---
+# eastwest-gateway.yaml
+apiVersion: networking.istio.io/v1beta1
+kind: Gateway
+metadata:
+  name: eastwest-gateway
+  namespace: default
+spec:
+  selector:
+    istio: ingressgateway
+  servers:
+  - port:
+      number: 80
+      name: http
+      protocol: HTTP
+    hosts:
+    - "*"
+---
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: app-b-eastwest
+  namespace: default
+spec:
+  hosts:
+  - "*"
+  gateways:
+  - eastwest-gateway
+  http:
+  - route:
+    - destination:
+        host: app-b.default.svc.cluster.local
+        port:
+          number: 8080
+
+
