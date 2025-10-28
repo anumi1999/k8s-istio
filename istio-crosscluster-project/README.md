@@ -30,12 +30,12 @@ Design and deploy a **Cross-Cluster Service Mesh** environment that allows micro
 
 ## Process
 
-Step 0: colima start --runtime docker --cpu 4 --memory 8: This would create a docker runtime
-Step 1: Created 2 clusters: cluster-a and cluster-b using Kind
-Step 2: Installed istio on both the clusters
-Step 3: Deploy East-West Gateway
-Step 4: Deploy Demo Apps
-Step 5: Create ServiceEntry in cluster-a that points to cluster-b’s gateway IP
-Step 6: Gateway + VirtualService for app-b in cluster-b.
-Step 7: Apply DestinationRule for mTLS in cluster-a.
-Step 8: Verify
+- Step 0: colima start --runtime docker --cpu 4 --memory 8: This would create a docker runtime
+- Step 1: Created 2 clusters: cluster-a and cluster-b using Kind
+- Step 2: Installed istio on both the clusters
+- Step 3: Deploy East-West Gateway
+- Step 4: Deploy Demo Apps
+- Step 5: Create ServiceEntry in cluster-a that points to cluster-b’s gateway IP
+- Step 6: Gateway + VirtualService for app-b in cluster-b.
+- Step 7: Apply DestinationRule for mTLS in cluster-a.
+- Step 8: Verify
